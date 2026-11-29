@@ -14,12 +14,14 @@
 #include "device_headers.h"
 #include "usart_tx_service.h"
 #include "flash_services.h"
+#include "Mcal_wdt.h"
 /*------------------------------------------------------------------ Macros ------------------------------------------------------------------*/
 #define WRITE_ADDR_LEN       4U
 #define MAX_WRITE_DATA_LEN   128U
 
 #define APP_FLASH_START      0x08018000UL   /* confirm against your app's linker script */
 #define APP_FLASH_END        0x080FFFFFUL   /* last byte of the app region */
+#define APP_CODE_ADDR  		 0x08010000UL  //addr=0x08010000
 /* ------------------------------------------------------------------ Global variables ------------------------------------------------------------------*/
 uint32_t address_test=0;
 uint8_t payload_test[128]={0};
@@ -53,8 +55,9 @@ void erase_flash(cmd_pack_t *rx_cmd)
     }
     else
     {
-        for (int i = 3; i <= 7; i++)
+        for (int i = 2; i <= 7; i++)
         {
+        	wdt_service();
             status = Flash_EraseSector(i);
             printmsg("erased sector %d\n\r", i);
             if (status != Status_OK)
@@ -97,8 +100,9 @@ void write_flash(cmd_pack_t *rx_cmd)
                         ((uint32_t)rx_cmd->payload[1] << 8)  |
                          (uint32_t)rx_cmd->payload[0];
 
-        if ((addr < APP_FLASH_START) ||
-            (addr > (APP_FLASH_END + 1UL - data_len)))
+        if ((addr != APP_CODE_ADDR) &&
+            ((addr < APP_FLASH_START) ||
+             (addr > (APP_FLASH_END + 1UL - data_len))))
         {
             res.response_status = BL_NACK_INVALID_ADDR;   /* add to your enum if missing */
         }
@@ -110,6 +114,7 @@ void write_flash(cmd_pack_t *rx_cmd)
         {
             for (uint32_t i = 0U; i < data_len; i++)
             {
+            	wdt_service();
                 if (Flash_Write(FLASH_TYPEPROGRAM_BYTE, addr + i,
                                 rx_cmd->payload[WRITE_ADDR_LEN + i]) != Status_OK)
                 {

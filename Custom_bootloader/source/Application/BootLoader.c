@@ -17,6 +17,7 @@
 #include "cmd_extraction.h"
 #include "Ecal_gpio.h"
 #include "Ecal_timer.h"
+#include "Mcal_wdt.h"
 
 /*------------------------------------------------------------------ Macros ------------------------------------------------------------------*/
 
@@ -42,10 +43,11 @@
 	 */
 	void bootloader_run(void)
 	{
+		Init_wdt();
 		enable_e val=enable;
 		while(1)
 		{
-
+			wdt_service();
 			get_cmd_fields();
 			Ecal_digital_write(Error_led, val);
 			val=~val;

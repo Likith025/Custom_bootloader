@@ -72,6 +72,27 @@ uint8_t Check_firmware_APP(void)
 	}
 	return is_app_valid;
 }
+
+
+void  reset(cmd_pack_t* rx_cmd)
+{	uint16_t count =0;
+response_pack_t run_app={0};
+run_app.response_cmd=rx_cmd->cmd;
+if(rx_cmd->len!=0)
+{
+	run_app.response_status=BL_NACK_INVALID_LEN;
+
+}
+else
+{
+	run_app.response_status=BL_ACK;
+}
+send_response(&run_app);
+	while(1)
+	{
+		count++;
+	}
+}
 /*------------------------------------------------------------------ Local function  ------------------------------------------------------------------*/
 
 /**

@@ -23,6 +23,7 @@
 #include "Ecal_timer.h"
 #include "Mcal_Usart.h"
 #include "Bootloader_services.h"
+#include "Mcal_wdt.h"
 /*------------------------------------------------------------------ Macros ------------------------------------------------------------------*/
 
 /* ------------------------------------------------------------------ Global variables ------------------------------------------------------------------*/
@@ -49,6 +50,7 @@ int main()
 	uint8_t is_firmware=0;
 	Ecal_gpio_init();
 	Ecal_usart_init();
+
 	mcal_intrrupt_config();
 	Get_boot_mode();
 	Mcal_usart_receive(&rx_byte, 1);

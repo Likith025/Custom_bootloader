@@ -18,7 +18,7 @@
 #define WRITE_ADDR_LEN       4U
 #define MAX_WRITE_DATA_LEN   128U
 
-#define APP_FLASH_START      0x08008000UL   /* confirm against your app's linker script */
+#define APP_FLASH_START      0x08018000UL   /* confirm against your app's linker script */
 #define APP_FLASH_END        0x080FFFFFUL   /* last byte of the app region */
 /* ------------------------------------------------------------------ Global variables ------------------------------------------------------------------*/
 uint32_t address_test=0;
@@ -53,7 +53,7 @@ void erase_flash(cmd_pack_t *rx_cmd)
     }
     else
     {
-        for (int i = 2; i <= 7; i++)
+        for (int i = 3; i <= 7; i++)
         {
             status = Flash_EraseSector(i);
             printmsg("erased sector %d\n\r", i);

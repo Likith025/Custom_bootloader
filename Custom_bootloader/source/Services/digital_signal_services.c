@@ -34,6 +34,19 @@ void Get_boot_mode(void)
 	Boot_mode=Ecal_digital_read(Mode_Switch);
 }
 
+
+/**
+ * @brief  Brief description of the function.
+ *
+ * @param  parameter Description of parameter.
+ *
+ * @return Description of return value.
+ */
+
+//void Check_firmware_img(void)
+//{
+//
+//}
 /*------------------------------------------------------------------ Local function  ------------------------------------------------------------------*/
 
 /**

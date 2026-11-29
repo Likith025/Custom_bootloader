@@ -17,7 +17,7 @@
 
 
 /*------------------------------------------------------------------ Macros ------------------------------------------------------------------*/
-#define SECTOR_2_ADDR		(0x08010000)
+#define SECTOR_3_ADDR		(0x08018000)
 /* ------------------------------------------------------------------ Global variables ------------------------------------------------------------------*/
 //uint32_t sector_2_addr= 0x08010000;
 /*------------------------------------------------------------------ Local / static function prototypes ------------------------------------------------------------------*/
@@ -55,31 +55,28 @@ void jump_to_application(void)
     uint32_t app_reset_handler_addr;
     void (*app_reset_handler)(void);
 
-    app_msp_value = *(volatile uint32_t *)0x08010000;
-    app_reset_handler_addr = *(volatile uint32_t *)0x08010004;
+    app_msp_value = *(volatile uint32_t *)SECTOR_3_ADDR;
+    app_reset_handler_addr = *(volatile uint32_t *)(SECTOR_3_ADDR+0x4);
 
     /* Stop bootloader interrupts */
     __asm volatile ("cpsid i");
-//
-//    /* Disable USART3 interrupts */
-//    USART3_handler.pUSART->USART_CR1 &= ~(USART_CR1_TXEIE |
-//                                          USART_CR1_TCIE  |
-//                                          USART_CR1_RXNEIE);
+
 
     /* Disable USART3 NVIC interrupt */
     IRQ_IntrruptConfig(IRQ_NO_USART3, DISABLE);
 
     /* Switch to application vector table */
-    SCB->VTOR = 0x08010000;
+    SCB->VTOR = SECTOR_3_ADDR;
 
     /* Switch to application stack */
+    app_reset_handler = (void (*)(void))app_reset_handler_addr;
     __asm volatile ("MSR msp, %0"
                     :
                     : "r" (app_msp_value)
                     : );
 
     /* Jump to application Reset_Handler */
-    app_reset_handler = (void (*)(void))app_reset_handler_addr;
+
     app_reset_handler();
 
    while (1);

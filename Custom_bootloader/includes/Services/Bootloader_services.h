@@ -25,6 +25,7 @@
 
 /*------------------------------------------------------------------ Exported function prototypes ------------------------------------------------------------------*/
 void get_boot_version( cmd_pack_t* rx_cmd );
+uint8_t Check_firmware_APP(void);
 /* Function documentation can be generated using the Doxygen method template. */
 
 

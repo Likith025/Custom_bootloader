@@ -22,6 +22,7 @@
 #include "Buffer_handling.h"
 #include "Ecal_timer.h"
 #include "Mcal_Usart.h"
+#include "Bootloader_services.h"
 /*------------------------------------------------------------------ Macros ------------------------------------------------------------------*/
 
 /* ------------------------------------------------------------------ Global variables ------------------------------------------------------------------*/
@@ -45,6 +46,7 @@ extern uint8_t buffer_full_status;
 
 int main()
 {
+	uint8_t is_firmware=0;
 	Ecal_gpio_init();
 	Ecal_usart_init();
 	mcal_intrrupt_config();
@@ -54,7 +56,8 @@ int main()
 	printmsg("entered Bootloader\n\r");
 	 init_buffer();
 	//while(!tx_complete); // ensure tx is completed so that irq's can be disabled in jump to application mode
-	if(Boot_mode==Application_mode)
+	is_firmware=Check_firmware_APP();
+	 if((Boot_mode==Application_mode)&(is_firmware==1U))
 	{
 		//in application mode
 		jump_to_application();

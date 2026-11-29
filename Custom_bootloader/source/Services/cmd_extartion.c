@@ -148,7 +148,7 @@ void dispatch_cmd(cmd_pack_t *rx_cmd)
 
    case BL_GO_TO_ADDR:
    {
-
+	   reset(rx_cmd);
 	   break;
    }
    case BL_FLASH_ERASE:

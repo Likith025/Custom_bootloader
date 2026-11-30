@@ -11,8 +11,7 @@
 
 /* ------------------------------------------------------------------Includes ------------------------------------------------------------------*/
 
-#include <usart_tx_service.h>
-#include "common_types.h"
+#include "usart_tx_service.h"
 #include "Ecal_gpio.h"
 #include "Ecal_Usart.h"
 #include "Mcal_Intrrupt.h"
@@ -50,11 +49,10 @@ int main()
 	uint8_t is_firmware=0;
 	Ecal_gpio_init();
 	Ecal_usart_init();
-
+	Ecal_timer_init();
 	mcal_intrrupt_config();
 	Get_boot_mode();
 	Mcal_usart_receive(&rx_byte, 1);
-	 Ecal_timer_init();
 	printmsg("entered Bootloader\n\r");
 	 init_buffer();
 	//while(!tx_complete); // ensure tx is completed so that irq's can be disabled in jump to application mode
